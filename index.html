@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="实时流式AI环境监控系统 - 从感知到行动的毫秒级智能闭环">
+    <title>流式AI环境监控系统 | 实时智能监控解决方案</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 现有样式保留并增强 */
+        :root {
+            --primary-color: #2c80ff;
+            --secondary-color: #00d4ff;
+            --dark-color: #1a2332;
+            --light-color: #f8f9fa;
+            --gray-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 导航栏样式 */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .logo i {
+            color: var(--primary-color);
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            cursor: pointer;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 30px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .nav-menu a i {
+            margin-right: 8px;
+        }
+        
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--primary-color);
+        }
+        
+        /* 英雄区域样式 */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e3eeff 100%);
+        }
+        
+        .hero .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+        
+        .hero-title {
+            font-size: 2.8rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--gray-color);
+            margin-bottom: 30px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1a6de8;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(44, 128, 255, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .btn-large {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+        }
+        
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .system-flow {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .flow-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 15px;
+        }
+        
+        .flow-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .flow-text {
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .flow-arrow {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+        
+        /* 核心特点样式 */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            margin-bottom: 50px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .feature-card p {
+            color: var(--gray-color);
+            margin-bottom: 20px;
+        }
+        
+        .feature-stats {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .stat-text {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        /* 技术对比样式 */
+        .comparison {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .comparison-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .table-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            background-color: var(--dark-color);
+            color: white;
+            padding: 20px;
+            font-weight: 700;
+        }
+        
+        .table-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .table-row:last-child {
+            border-bottom: none;
+        }
+        
+        .header-cell, .row-cell {
+            padding: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .badge.good {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+        }
+        
+        .badge.medium {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+        }
+        
+        .badge.bad {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+        }
+        
+        /* 应用场景样式 */
+        .applications {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .app-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+        
+        .app-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .app-image {
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .app-content {
+            padding: 25px;
+        }
+        
+        .app-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .app-content p {
+            color: var(--gray-color);
+            margin-bottom: 20px;
+        }
+        
+        .app-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        
+        .app-link i {
+            margin-left: 8px;
+            transition: var(--transition);
+        }
+        
+        .app-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* CTA区域样式 */
+        .cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            text-align: center;
+            color: white;
+        }
+        
+        .cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        /* 页脚样式 */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-col p {
+            color: #aaa;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-col ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #aaa;
+        }
+        
+        .contact-info li i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .footer-bottom p {
+            margin-bottom: 10px;
+        }
+        
+        /* 新增：其他项目区域 */
+        .other-projects {
+            padding: 60px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .other-projects h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            margin-bottom: 50px;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .project-header i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .project-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .project-header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .project-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-description {
+            color: var(--gray-color);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .project-link {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .project-link:hover {
+            background-color: #1a6de8;
+            transform: translateY(-2px);
+        }
+        
+        /* 新增：悬浮导航窗 */
+        .floating-nav-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1001;
+        }
+        
+        .floating-nav-btn {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(44, 128, 255, 0.4);
+            transition: var(--transition);
+            z-index: 1002;
+        }
+        
+        .floating-nav-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(44, 128, 255, 0.6);
+        }
+        
+        .floating-nav-btn.active {
+            transform: rotate(45deg);
+        }
+        
+        .floating-nav-content {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            width: 320px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        
+        .floating-nav-content.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .nav-content-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .nav-content-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .nav-content-header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .nav-content-body {
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .nav-link-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background-color: #f8f9fa;
+            text-decoration: none;
+            color: var(--dark-color);
+            transition: var(--transition);
+        }
+        
+        .nav-link-item:hover {
+            background-color: #e9f2ff;
+            transform: translateX(-5px);
+        }
+        
+        .nav-link-item i {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .nav-link-text {
+            flex-grow: 1;
+        }
+        
+        .nav-link-text h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .nav-link-text p {
+            font-size: 0.85rem;
+            color: var(--gray-color);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .hero .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                margin-bottom: 50px;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .system-flow {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .flow-step {
+                margin: 10px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-buttons .btn {
+                width: 200px;
+                margin-bottom: 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+            
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-menu li {
+                margin: 0 0 15px 0;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .table-header, .table-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .header-cell:first-child, .row-cell:first-child {
+                display: none;
+            }
+            
+            .floating-nav-content {
+                width: 280px;
+                right: -10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+            }
+            
+            .flow-step {
+                margin: 5px;
+            }
+            
+            .flow-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+            
+            .floating-nav-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+            
+            .floating-nav-container {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>流式AI监控</span>
+            </a>
+            <button class="nav-toggle" aria-label="导航菜单">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> 首页</a></li>
+                <li><a href="technical.html"><i class="fas fa-cogs"></i> 技术细节</a></li>
+                <li><a href="demo.html"><i class="fas fa-video"></i> 演示案例</a></li>
+                <li><a href="patent.html"><i class="fas fa-file-contract"></i> 专利文档</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> 联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">实时流式AI环境监控系统</h1>
+                <p class="hero-subtitle">从"回合制"到"实时战斗"的革命性转变</p>
+                <p class="hero-description">
+                    基于MQTT流式数据处理和实时AI推理，实现毫秒级环境感知、决策和反馈闭环。
+                    将响应时间从秒级降低到毫秒级，开启智能监控新时代。
+                </p>
+                <div class="hero-buttons">
+                    <a href="technical.html" class="btn btn-primary">了解技术</a>
+                    <a href="demo.html" class="btn btn-secondary">查看演示</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="system-flow">
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-temperature-high"></i></div>
+                        <div class="flow-text">感知层</div>
+                        <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-satellite-dish"></i></div>
+                        <div class="flow-text">数据流</div>
+                        <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-robot"></i></div>
+                        <div class="flow-text">AI推理</div>
+                        <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="flow-text">即时反馈</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心特点 -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">核心创新特点</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>毫秒级响应</h3>
+                    <p>从传统5-10秒响应降低到50-200毫秒，实现真正的实时监控和干预。</p>
+                    <div class="feature-stats">
+                        <span class="stat-number">25-200x</span>
+                        <span class="stat-text">性能提升</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-stream"></i>
+                    </div>
+                    <h3>流式处理架构</h3>
+                    <p>事件驱动架构替代传统轮询模式，数据到达即触发处理，无等待延迟。</p>
+                    <div class="feature-stats">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-text">msg/秒吞吐量</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>智能并行决策</h3>
+                    <p>多模态数据融合与并行AI推理，实现精准的环境异常检测和预测。</p>
+                    <div class="feature-stats">
+                        <span class="stat-number">96.8%</span>
+                        <span class="stat-text">异常检出率</span>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>时空数据优化</h3>
+                    <p>专门优化的时序数据库，支持毫秒级查询和历史数据分析。</p>
+                    <div class="feature-stats">
+                        <span class="stat-number">99.94%</span>
+                        <span class="stat-text">系统可用性</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术对比 -->
+    <section class="comparison">
+        <div class="container">
+            <h2 class="section-title">与传统系统的对比</h2>
+            <div class="comparison-table">
+                <div class="table-header">
+                    <div class="header-cell"></div>
+                    <div class="header-cell">传统轮询系统</div>
+                    <div class="header-cell">我们的流式系统</div>
+                </div>
+                <div class="table-row">
+                    <div class="row-cell">响应延迟</div>
+                    <div class="row-cell"><span class="badge bad">5-10秒</span></div>
+                    <div class="row-cell"><span class="badge good">50-200毫秒</span></div>
+                </div>
+                <div class="table-row">
+                    <div class="row-cell">系统吞吐量</div>
+                    <div class="row-cell"><span class="badge bad">100-200 msg/s</span></div>
+                    <div class="row-cell"><span class="badge good">1000+ msg/s</span></div>
+                </div>
+                <div class="table-row">
+                    <div class="row-cell">异常检出率</div>
+                    <div class="row-cell"><span class="badge medium">85-90%</span></div>
+                    <div class="row-cell"><span class="badge good">95-98%</span></div>
+                </div>
+                <div class="table-row">
+                    <div class="row-cell">交互模式</div>
+                    <div class="row-cell"><span class="badge bad">被动响应</span></div>
+                    <div class="row-cell"><span class="badge good">主动干预</span></div>
+                </div>
+                <div class="table-row">
+                    <div class="row-cell">数据连续性</div>
+                    <div class="row-cell"><span class="badge medium">离散采样</span></div>
+                    <div class="row-cell"><span class="badge good">连续数据流</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 应用场景 -->
+    <section class="applications">
+        <div class="container">
+            <h2 class="section-title">应用场景</h2>
+            <div class="applications-grid">
+                <div class="app-card">
+                    <div class="app-image">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="app-content">
+                        <h3>实验室安全监控</h3>
+                        <p>实时监测温度、湿度、气体浓度和人员活动，毫秒级响应异常情况。</p>
+                        <a href="demo.html#lab" class="app-link">查看案例 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="app-card">
+                    <div class="app-image">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="app-content">
+                        <h3>智能农业温室</h3>
+                        <p>多目标优化控制，根据作物生长阶段自动调节环境参数。</p>
+                        <a href="demo.html#agriculture" class="app-link">查看案例 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="app-card">
+                    <div class="app-image">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <div class="app-content">
+                        <h3>工业物联网</h3>
+                        <p>设备状态监测与预测性维护，降低停机时间和维护成本。</p>
+                        <a href="demo.html#industry" class="app-link">查看案例 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="app-card">
+                    <div class="app-image">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="app-content">
+                        <h3>智慧家居</h3>
+                        <p>智能环境调节和安防监控，提升居住舒适度和安全性。</p>
+                        <a href="demo.html#smart-home" class="app-link">查看案例 <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新增：其他项目展示区域 -->
+    <section class="other-projects">
+        <div class="container">
+            <h2>其他相关项目</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-code"></i>
+                        <h3>信技化生-技术交流网站</h3>
+                        <p>技术交流与知识分享平台</p>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-description">一个专注于信息技术、生物技术和化学交叉领域的交流平台，分享最新技术动态和研究成果。</p>
+                        <a href="https://yohayi.github.io/-history/" target="_blank" class="project-link">访问网站</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-paint-brush"></i>
+                        <h3>"惊鸿斋"官方网站</h3>
+                        <p>艺术与文化展示平台</p>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-description">展示书法、绘画、文学等艺术作品的个人艺术空间，致力于传统文化的现代表达。</p>
+                        <a href="https://yohayi.github.io/jinghongzhai--/" target="_blank" class="project-link">访问网站</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>杭州市教育总结</h3>
+                        <p>教育经验与成果展示</p>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-description">总结杭州市教育发展成果和个人教育经验，分享教育理念和实践案例。</p>
+                        <a href="https://yohayi.github.io/my-personal-edu-website/" target="_blank" class="project-link">访问网站</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>教育数据与交流网站</h3>
+                        <p>教育数据分析平台</p>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-description">教育数据可视化分析与交流平台，探索教育数据背后的规律和趋势。</p>
+                        <a href="https://yohayi.github.io/2026--/index.html" target="_blank" class="project-link">访问网站</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-atom"></i>
+                        <h3>几何弦理论课后交流</h3>
+                        <p>理论物理学交流平台</p>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-description">几何与弦理论课程的学习交流平台，分享学习笔记、讨论问题和研究成果。</p>
+                        <a href="https://yohayi.github.io/geometry-string-map/" target="_blank" class="project-link">访问网站</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-gamepad"></i>
+                        <h3>BDCG游戏技术与美术素材</h3>
+                        <p>游戏开发资源平台</p>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-description">游戏开发技术与美术素材分享平台，包含游戏引擎技术、美术设计和开发经验。</p>
+                        <a href="https://yohayi.github.io/BDCG---/" target="_blank" class="project-link">访问网站</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-user-circle"></i>
+                        <h3>游海洋个人网站</h3>
+                        <p>个人作品集与履历展示</p>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-description">个人作品集、项目展示和履历信息，全面展示个人技能、经验和成就。</p>
+                        <a href="https://yohayi.github.io/yohayi-/" target="_blank" class="project-link">访问网站</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA区域 -->
+    <section class="cta">
+        <div class="container">
+            <h2>准备好体验下一代环境监控技术了吗？</h2>
+            <p>我们的技术已经完成原型验证，正在寻求合作伙伴和投资者。</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn btn-primary btn-large">立即联系</a>
+                <a href="patent.html" class="btn btn-secondary btn-large">查看专利</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>流式AI环境监控系统</h4>
+                    <p>基于流式处理和实时AI决策的环境智能监控与反馈系统，实现从感知到行动的毫秒级智能闭环。</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="technical.html">技术细节</a></li>
+                        <li><a href="demo.html">演示案例</a></li>
+                        <li><a href="patent.html">专利文档</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>技术资源</h4>
+                    <ul>
+                        <li><a href="docs/technical-disclosure.pdf" target="_blank">技术交底书</a></li>
+                        <li><a href="docs/patent-application.pdf" target="_blank">专利申请</a></li>
+                        <li><a href="technical.html#code">示例代码</a></li>
+                        <li><a href="technical.html#hardware">硬件清单</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>联系我们</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-user"></i> 发明人：游海洋</li>
+                        <li><i class="fas fa-envelope"></i> youhaiyang@example.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 湖北省武汉市</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 流式AI环境监控系统. 保留所有权利. 专利号：[待申请]</p>
+                <p>本网站内容仅为技术宣传，不构成投资建议。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 新增：悬浮导航窗 -->
+    <div class="floating-nav-container">
+        <div class="floating-nav-btn" id="floatingNavBtn">
+            <i class="fas fa-link"></i>
+        </div>
+        <div class="floating-nav-content" id="floatingNavContent">
+            <div class="nav-content-header">
+                <h3>其他项目链接</h3>
+                <p>探索更多相关网站</p>
+            </div>
+            <div class="nav-content-body">
+                <a href="https://yohayi.github.io/-history/" target="_blank" class="nav-link-item">
+                    <i class="fas fa-code"></i>
+                    <div class="nav-link-text">
+                        <h4>信技化生-技术交流网站</h4>
+                        <p>https://yohayi.github.io/-history/</p>
+                    </div>
+                </a>
+                
+                <a href="https://yohayi.github.io/jinghongzhai--/" target="_blank" class="nav-link-item">
+                    <i class="fas fa-paint-brush"></i>
+                    <div class="nav-link-text">
+                        <h4>"惊鸿斋"官方网站</h4>
+                        <p>https://yohayi.github.io/jinghongzhai--/</p>
+                    </div>
+                </a>
+                
+                <a href="https://yohayi.github.io/my-personal-edu-website/" target="_blank" class="nav-link-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="nav-link-text">
+                        <h4>杭州市教育总结</h4>
+                        <p>https://yohayi.github.io/my-personal-edu-website/</p>
+                    </div>
+                </a>
+                
+                <a href="https://yohayi.github.io/2026--/index.html" target="_blank" class="nav-link-item">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="nav-link-text">
+                        <h4>教育数据与交流网站</h4>
+                        <p>https://yohayi.github.io/2026--/index.html</p>
+                    </div>
+                </a>
+                
+                <a href="https://yohayi.github.io/geometry-string-map/" target="_blank" class="nav-link-item">
+                    <i class="fas fa-atom"></i>
+                    <div class="nav-link-text">
+                        <h4>几何弦理论课后交流</h4>
+                        <p>https://yohayi.github.io/geometry-string-map/</p>
+                    </div>
+                </a>
+                
+                <a href="https://yohayi.github.io/BDCG---/" target="_blank" class="nav-link-item">
+                    <i class="fas fa-gamepad"></i>
+                    <div class="nav-link-text">
+                        <h4>BDCG游戏技术与美术素材</h4>
+                        <p>https://yohayi.github.io/BDCG---/</p>
+                    </div>
+                </a>
+                
+                <a href="https://yohayi.github.io/yohayi-/" target="_blank" class="nav-link-item">
+                    <i class="fas fa-user-circle"></i>
+                    <div class="nav-link-text">
+                        <h4>游海洋个人网站</h4>
+                        <p>https://yohayi.github.io/yohayi-/</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 导航菜单切换
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+        }
+        
+        // 悬浮导航窗功能
+        const floatingNavBtn = document.getElementById('floatingNavBtn');
+        const floatingNavContent = document.getElementById('floatingNavContent');
+        
+        floatingNavBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            floatingNavBtn.classList.toggle('active');
+            floatingNavContent.classList.toggle('active');
+        });
+        
+        // 点击页面其他区域关闭悬浮导航窗
+        document.addEventListener('click', (e) => {
+            if (!floatingNavContent.contains(e.target) && !floatingNavBtn.contains(e.target)) {
+                floatingNavBtn.classList.remove('active');
+                floatingNavContent.classList.remove('active');
+            }
+        });
+        
+        // 防止点击导航窗内部时关闭
+        floatingNavContent.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+        
+        // 页面滚动效果
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
