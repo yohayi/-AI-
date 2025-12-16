@@ -1191,6 +1191,18 @@
                         <a href="https://yohayi.github.io/yohayi-/" target="_blank" class="project-link">访问网站</a>
                     </div>
                 </div>
+                
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fas fa-robot"></i>
+                        <h3>流式AI监控系统</h3>
+                        <p>实时智能监控解决方案</p>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-description">基于流式处理和实时AI决策的环境智能监控系统，实现毫秒级感知-决策-行动闭环。</p>
+                        <a href="https://yohayi.github.io/-AI-/" target="_blank" class="project-link">访问网站</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1263,8 +1275,8 @@
         </div>
         <div class="floating-nav-content" id="floatingNavContent">
             <div class="nav-content-header">
-                <h3>其他项目链接</h3>
-                <p>探索更多相关网站</p>
+                <h3>所有项目链接</h3>
+                <p>探索全部8个网站</p>
             </div>
             <div class="nav-content-body">
                 <a href="https://yohayi.github.io/-history/" target="_blank" class="nav-link-item">
@@ -1322,6 +1334,14 @@
                         <p>https://yohayi.github.io/yohayi-/</p>
                     </div>
                 </a>
+                
+                <a href="https://yohayi.github.io/-AI-/" target="_blank" class="nav-link-item">
+                    <i class="fas fa-robot"></i>
+                    <div class="nav-link-text">
+                        <h4>流式AI监控系统</h4>
+                        <p>https://yohayi.github.io/-AI-/</p>
+                    </div>
+                </a>
             </div>
         </div>
     </div>
@@ -1368,6 +1388,19 @@
             } else {
                 navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
             }
+        });
+        
+        // 初始化页面时显示当前网站卡片高亮
+        document.addEventListener('DOMContentLoaded', () => {
+            // 找到当前网站的卡片并添加高亮效果
+            const currentSiteCards = document.querySelectorAll('.project-card');
+            currentSiteCards.forEach(card => {
+                const link = card.querySelector('.project-link');
+                if (link && link.href === window.location.href) {
+                    card.style.boxShadow = '0 0 0 2px var(--primary-color)';
+                    card.style.transform = 'translateY(-5px)';
+                }
+            });
         });
     </script>
 </body>
